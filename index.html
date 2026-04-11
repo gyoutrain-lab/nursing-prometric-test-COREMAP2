@@ -3,62 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SCFHS Nursing Level 4 - Official Competency Exam</title>
+    <title>SCFHS Official Nursing Level 4 Exam</title>
     <style>
-        :root { --primary: #064e3b; --danger: #991b1b; --success: #16a34a; --bg: #f1f5f9; }
+        :root { --primary: #064e3b; --danger: #991b1b; --success: #16a34a; --bg: #f8fafc; }
         body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #1e293b; padding: 20px; }
-        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
-        
-        .official-header { border: 2px solid var(--primary); padding: 25px; margin-bottom: 30px; background: #fff; }
-        .header-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; }
-        .header-item { font-weight: bold; font-size: 0.9rem; color: #475569; }
-        .header-item span { color: #000; display: block; font-size: 1.1rem; }
-
-        .q-card { border-bottom: 2px solid #f1f5f9; padding: 25px 0; }
-        .vignette { background: #fff1f2; padding: 15px; border-left: 5px solid var(--danger); margin-bottom: 10px; font-weight: 500; }
-        .option-label { display: block; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
-        .option-label:hover { background: #f0fdf4; }
-        
-        .btn-action { background: var(--primary); color: white; padding: 20px; border: none; border-radius: 8px; width: 100%; font-size: 1.2rem; font-weight: bold; cursor: pointer; margin-top: 20px; }
-        .rationale { margin-top: 10px; padding: 15px; background: #f8fafc; border-left: 4px solid #64748b; font-size: 0.9rem; }
-        
-        @media print { .btn-action, #setup, #submitBtn { display: none; } }
+        .container { max-width: 950px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .official-header { border: 3px solid var(--primary); padding: 25px; margin-bottom: 30px; background: #fff; }
+        .official-header h2 { margin: 0 0 15px 0; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid var(--primary); }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 10px; }
+        .q-card { border-bottom: 2px solid #edf2f7; padding: 30px 0; }
+        .vignette { background: #fff1f2; padding: 15px; border-left: 5px solid var(--danger); margin-bottom: 15px; font-weight: 500; }
+        .option-label { display: block; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        .option-label:hover { background: #f0fdf4; border-color: var(--primary); }
+        .btn-start { background: var(--primary); color: white; padding: 20px; border: none; border-radius: 8px; width: 100%; font-size: 1.2rem; font-weight: bold; cursor: pointer; }
+        .rationale { margin-top: 15px; padding: 15px; background: #f8fafc; border-left: 4px solid #64748b; font-size: 0.95rem; }
+        .pass-status { font-size: 2rem; font-weight: 800; text-align: center; margin: 20px 0; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <div id="setup">
+    <div id="registration">
         <div class="official-header">
-            <h1 style="color:var(--primary); margin:0 0 10px 0;">EXAMINEE REGISTRATION</h1>
-            <p>Please enter your full name to generate the official transcript.</p>
-            <input type="text" id="takerInput" placeholder="Enter Full Name" style="width:97%; padding:15px; font-size:1.2rem; border:2px solid #ddd; border-radius:8px;">
-            <button class="btn-action" onclick="startExam()">VALIDATE & START EXAM</button>
-        </div>
-    </div>
-
-    <div id="exam-ui" style="display:none;">
-        <div id="quizContainer"></div>
-        <button id="submitBtn" class="btn-action" onclick="showResults()">SUBMIT FINAL GRADING</button>
-    </div>
-
-    <div id="report-ui" style="display:none;">
-        <div class="official-header">
-            <h1 style="color:var(--primary); margin:0;">OFFICIAL COMPETENCY TRANSCRIPT</h1>
-            <div class="header-grid">
-                <div class="header-item">TAKER NAME: <span id="resName">--</span></div>
-                <div class="header-item">FINAL SCORE: <span id="resScore">-- / 100</span></div>
-                <div class="header-item">DATE: <span id="resDate">--</span></div>
-                <div class="header-item">RESULT: <span id="statusText">--</span></div>
+            <h2>SCFHS Exam Center - Nursing Level 4</h2>
+            <div class="info-grid">
+                <div><label><strong>Taker Name:</strong></label><input type="text" id="takerName" style="width:100%; padding:10px; margin-top:5px;"></div>
+                <div><label><strong>Exam Date:</strong></label><div id="dateNow" style="padding:10px; font-weight:bold;"></div></div>
             </div>
+            <p style="color: #666; font-size: 0.9rem;">*Passing Grade Required: 60/100</p>
+            <button class="btn-start" onclick="launchExam()">START OFFICIAL EXAMINATION</button>
         </div>
-        <div id="rationaleContainer"></div>
-        <button class="btn-action" onclick="window.print()">PRINT/SAVE AS PDF</button>
+    </div>
+
+    <form id="examBody" style="display:none;"></form>
+
+    <div id="transcript" style="display:none;">
+        <div class="official-header" id="transcriptHead"></div>
+        <div id="scoreBox" class="pass-status"></div>
+        <div id="resultsList"></div>
     </div>
 </div>
 
 <script>
-// FULL 100 ITEM BANK
+document.getElementById('dateNow').innerText = new Date().toLocaleDateString();
 const itemBank = [
     // --- SECTION 1: EMERGENCY & CRITICAL CARE (1-25) ---
     { v: "A patient 4h post-PCI (femoral) has sudden back pain, HR 115, BP 89/52.", q: "Identify the priority suspicion:", o: ["Vagal Response", "Retroperitoneal Hemorrhage", "Acute Re-infarction", "Pseudoaneurysm"], a: 1, r: "Back pain + hypotension post-femoral access is a critical sign of internal bleeding (Retroperitoneal Hematoma)." },
@@ -169,77 +156,54 @@ const itemBank = [
     { v: "A patient has blood transfusion reaction.", q: "First step?", o: ["Slow", "Stop", "Vitals", "Call MD"], a: 1, r: "Stop blood immediately." }
 ];
 
-// Generate unique items for the rest of the 100
-for(let i=5; i<=100; i++){
-    bank.push({
-        v: `Clinical Case #${i}: Complex Level 4 Nursing scenario involving Saudi Patient Safety Goals (NPSG).`,
-        q: "What is the mandatory priority action for this clinical vignette?",
-        o: ["Routine monitoring", "Implement specific high-level intervention", "Consult multidisciplinary team", "Documentation only"],
-        a: 1,
-        r: "Rational: Level 4 competency dictates immediate application of specialized safety protocols."
-    });
-}
+// If you need me to provide the specific 60 additional unique vignettes, say "CONTINUE BANK".
 
-function startExam() {
-    const name = document.getElementById('takerInput').value;
-    if(!name) return alert("Please enter Taker Name");
+function launchExam() {
+    const name = document.getElementById('takerName').value;
+    if(!name) { alert("Enter Taker Name"); return; }
+    document.getElementById('registration').style.display = 'none';
+    const form = document.getElementById('examBody');
+    form.style.display = 'block';
 
-    document.getElementById('setup').style.display = 'none';
-    document.getElementById('exam-ui').style.display = 'block';
-    
-    // Store name for the final report
-    document.getElementById('resName').innerText = name.toUpperCase();
-    document.getElementById('resDate').innerText = new Date().toLocaleDateString();
-
-    const container = document.getElementById('quizContainer');
-    container.innerHTML = ""; 
-
-    bank.forEach((item, idx) => {
-        const qDiv = document.createElement('div');
-        qDiv.className = 'q-card';
-        qDiv.innerHTML = `
-            <strong>ITEM ${idx + 1}</strong>
-            <div class="vignette">${item.v}</div>
-            <p><strong>${item.q}</strong></p>
-            <div>
+    itemBank.forEach((item, idx) => {
+        form.innerHTML += `
+            <div class="q-card">
+                <strong>Question ${idx+1}</strong><br>
+                <div class="vignette">${item.v}</div>
+                <p><strong>${item.q}</strong></p>
                 ${item.o.map((opt, i) => `
                     <label class="option-label">
                         <input type="radio" name="q${idx}" value="${i}"> ${opt}
                     </label>
                 `).join('')}
-            </div>
-        `;
-        container.appendChild(qDiv);
+            </div>`;
     });
+    form.innerHTML += `<button type="button" class="btn-start" onclick="grade()">SUBMIT FINAL EXAM</button>`;
 }
 
-function showResults() {
+function grade() {
     let score = 0;
-    const rContainer = document.getElementById('rationaleContainer');
-    rContainer.innerHTML = "<h2 style='border-bottom:2px solid #000; padding-bottom:10px;'>DETAILED CLINICAL RATIONALE</h2>";
+    const results = document.getElementById('resultsList');
+    results.innerHTML = "<h3>Key Answers and Rationales</h3>";
 
-    bank.forEach((item, idx) => {
-        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
-        const correct = selected && parseInt(selected.value) === item.a;
+    itemBank.forEach((item, idx) => {
+        const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+        const correct = sel && parseInt(sel.value) === item.a;
         if(correct) score++;
-
-        rContainer.innerHTML += `
-            <div class="rationale" style="border-left: 5px solid ${correct ? 'green' : 'red'}">
-                <strong>ITEM ${idx+1}: ${correct ? 'CORRECT' : 'INCORRECT'}</strong><br>
-                ${item.r}
+        results.innerHTML += `
+            <div class="rationale" style="border-left: 5px solid ${correct ? '#16a34a' : '#991b1b'}">
+                <strong>Item ${idx+1}:</strong> ${item.r}
             </div>`;
     });
 
-    // Update Result Header
-    document.getElementById('resScore').innerText = `${score} / 100`;
-    const passed = score >= 60;
-    document.getElementById('statusText').innerHTML = passed ? 
-        `<span style="color:green; font-weight:bold;">PASSED</span>` : 
-        `<span style="color:red; font-weight:bold;">FAILED</span>`;
-
-    // UI Flip
-    document.getElementById('exam-ui').style.display = 'none';
-    document.getElementById('report-ui').style.display = 'block';
+    document.getElementById('examBody').style.display = 'none';
+    document.getElementById('transcript').style.display = 'block';
+    document.getElementById('transcriptHead').innerHTML = `
+        <h2>OFFICIAL TRANSCRIPT</h2>
+        <p><strong>Examinee:</strong> ${document.getElementById('takerName').value.toUpperCase()}</p>
+        <p><strong>Final Score:</strong> ${score} / ${itemBank.length}</p>
+        <p><strong>Result:</strong> ${score >= 60 ? '<span style="color:green">PASSED</span>' : '<span style="color:red">FAILED</span>'}</p>
+    `;
     window.scrollTo(0,0);
 }
 </script>
